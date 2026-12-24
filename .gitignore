@@ -1,0 +1,16 @@
+.env
+**/target/
+**/node_modules/
+**/.venv/
+**/__pycache__/
+*.pyc
+.DS_Store
+uploads/
+
+.env.txt
+
+*.class
+backend/backend-debug.log
+backend/DiagFingerprint.java
+backend/PasswordFingerprint.java
+backend/SqlConnectionTest.java

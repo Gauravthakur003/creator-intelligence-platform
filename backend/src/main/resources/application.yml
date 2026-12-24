@@ -1,0 +1,29 @@
+server:
+  port: ${BACKEND_PORT:8080}
+spring:
+  application:
+    name: creator-intelligence-api
+  datasource:
+    url: jdbc:sqlserver://localhost:1434;databaseName=${DB_NAME:CreatorIntelligence};encrypt=true;trustServerCertificate=true
+    username: sa
+    password: ${DB_PASSWORD}
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 15MB
+      max-request-size: 15MB
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+app:
+  ai-service-url: ${AI_SERVICE_URL:http://localhost:8001}
+  cors-origin: ${CORS_ORIGIN:http://localhost:5173}
